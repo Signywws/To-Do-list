@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title%}Мои задачи{% endblock %}
+{% block content%}
+    <!-- Основная часть сайта -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Контейнер с прозрачным фоном -->
+            <div class="content-container">
+                <!-- Поиск задачи -->
+                <div class="search-section">
+                    <h2><i class="fas fa-search"></i> Поиск задачи</h2>
+                    <form method="GET" action="" class="search-box">
+                        <input type="text" name='q' placeholder="Введите название или описание задачи..." value="{{request.GET.q}}">
+                        <button class="search-btn"><i class="fas fa-search"></i> Найти</button>
+                    </form>
+                    <div class="search-filters">
+                        <span class="filter-label">Фильтры:</span>
+                        <button class="filter-btn active">Все</button>
+                        <button class="filter-btn">Активные</button>
+                        <button class="filter-btn">Завершенные</button>
+                        <button class="filter-btn">Срочные</button>
+                    </div>
+                </div>
+
+                <!-- Карточка готовой задачи -->
+                {% for task in tasks %}
+                <div class="task-card">
+                    <div class="task-header">
+                        <h3 class="task-title">{{task.title}}</h3>
+                        {% if task.status == 'done'%}
+                        <div class="task-status completed">
+                            <i class="fas fa-check-circle"></i> {{task.get_status_display}} 
+                            {% comment %} task.get_status_display - позволяет выводить "Человеческие названия
+                            Когда мы писали:     STATUS_CHOICES = [
+                                            ('awaiting', 'ожидает'),
+                                            ('in progress', 'в процессе'),
+                                            ('done', 'выполненно')
+                                        ]"
+                                        мы указывали названия для бд : человеческое название 
+                                        {% endcomment %}
+                        </div>
+                        {% endif %}
+                        {% if task.status != 'done'%}
+                        <div class="task-status">
+                            {{task.get_status_display}}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="task-body">
+                        <p class="task-description">
+                        {{task.description}}
+                        </p>
+                        <div class="task-meta">
+                            <div class="meta-item">
+                                <span>Создано: {{task.created_at|date:'d.m.Y'}}</span>
+                            </div>
+                            <div class="meta-item">
+                                {% if task.completion_at == None %}
+                                {% endif %}
+                                {% if task.completion_at != None %}
+                                <span>Завершено: {{task.completion_at|date:'d.m.Y'}}</span>
+                                {% endif %}
+                            </div>
+                            <div class="meta-item">
+                                <span>Категория: {{task.category}}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="task-tags">
+                        {% for tag in task.tags %}
+                            <span class="tag">{{tag}}</span>
+                        {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="task-footer">
+                        <button class="action-btn edit-btn">
+                        Редактировать
+                        </button>
+                        <button class="action-btn delete-btn">
+                        Удалить
+                        </button>
+                        <button class="action-btn reopen-btn">
+                        Открыть снова
+                        </button>
+                    </div>
+                </div>
+
+                {% endfor %}
+
+                <!-- Информация для разработчика -->
+                <div class="developer-info">
+                    <h4>Информация для разработчика</h4>
+                    <p>Эта страница является примером верстки для проекта изучения Django. В реальном приложении элементы будут динамически генерироваться с помощью шаблонов Django.</p>
+                    <div class="code-hint">
+                        <span class="hint-title">Подсказка:</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}To-Do List | Проект изучения Django{% endblock%}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>To-Do List</h1>
+                <span class="project-tag">Проект изучения Django</span>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Мои задачи</a></li>
+                    <li><a href="#">Журнал</a></li>
+                    <li><a href="#">Новая задача</a></li>
+                    <li><a href="#">Профиль</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    {% block content %}
+
+    {% endblock %}
+    <footer class="footer">
+        <div class="container">
+            <p>Проект "To-Do List" для изучения Django &copy; 2023</p>
+            <p>Верстка страницы для учебных целей</p>
+        </div>
+    </footer>
+</body>
+</html>
